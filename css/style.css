@@ -38,3 +38,30 @@ footer{border-top:1px solid #2c2a2e;padding:30px 64px;color:#776f64;font-size:12
 [data-lb],.grid figure{cursor:zoom-in}
 @media(max-width:760px){.camps{padding:80px 20px 20px}.camps .chapter{padding:30px 0}.pgt .en{font-size:60px}.pgt .he{font-size:22px}.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pgrid .w img{aspect-ratio:3/2}.pgrid .bw{grid-column:span 1}.pgrid .bw img{aspect-ratio:2/3}}
 .klopc .lead img{object-position:center 35%}
+
+/* טופס צור קשר */
+#contact{border-top:1px solid #2c2a2e}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:70px;align-items:start}
+.cform{display:grid;gap:22px;max-width:640px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld label{font-size:11px;letter-spacing:.25em;color:#c9a45c}
+.req{color:#c9a45c}
+.cform input,.cform textarea{font:300 16px Heebo;color:#e9e3d8;background:#161518;border:1px solid #3a342a;border-radius:0;padding:12px 14px;width:100%;transition:border-color .3s}
+.cform input[dir=ltr]{text-align:right}
+.cform textarea{resize:vertical;min-height:130px;line-height:1.7}
+.cform input::placeholder,.cform textarea::placeholder{color:#776f64}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:#c9a45c}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid #c9a45c;outline-offset:2px}
+.cform .bad{border-color:#c0654f}
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+.fbot{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.fsend{font:inherit;border:0;cursor:pointer;letter-spacing:.1em}
+.fsend:disabled{opacity:.55;cursor:default}
+.btn.alt{background:none;border:1px solid #c9a45c;color:#c9a45c;transition:background .3s,color .3s}.btn.alt:hover{background:#c9a45c;color:#0e0e0e}
+.fnote{margin:0;font-size:12px;color:#776f64;max-width:none}
+.fstat{margin:0;min-height:1.6em;font-size:14px;color:#a9a196}.fstat.ok{color:#c9a45c}.fstat.err{color:#d98a74}
+.cside p{margin:0 0 26px}
+.cside .links{flex-direction:column;gap:14px}
+@media(max-width:900px){.cwrap{grid-template-columns:1fr;gap:44px}}
+@media(max-width:760px){.frow{grid-template-columns:1fr}.cform input,.cform textarea{font-size:16px}}
