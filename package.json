@@ -1,0 +1,13 @@
+{
+  "name": "nbd-visions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "import": "node tools/import-gallery.mjs",
+    "serve": "npx --yes serve dist"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
