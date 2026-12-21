@@ -1,0 +1,19 @@
+:root{
+  --dv-bg:#efece6;
+  --dv-surface:#e4e0d8;
+  --dv-fg:#141414;
+  --dv-muted:#5c5a56;
+  --dv-accent:#d43a2a;
+  --dv-accent-fg:#ffffff;
+  --dv-border:#1f1f1f;
+  --dv-radius:2px;
+  --dv-font-display:'Frank Ruhl Libre', Georgia, serif;
+  --dv-font-body:'Heebo', system-ui, sans-serif;
+  --dv-font-mono:'JetBrains Mono', 'Heebo', ui-monospace, monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--dv-bg);color:var(--dv-fg);font-family:var(--dv-font-body);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.dv-stage{min-height:100vh;display:grid;place-items:center;padding:48px 20px}
