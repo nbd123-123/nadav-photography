@@ -7,6 +7,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSy
 import { join, dirname } from 'node:path';
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
+// "hidden": true on a category keeps its photos in the file but off the site (no page, no menu link, no home section).
+site.categories = site.categories.filter(c => !c.hidden);
 const OUT = 'dist';
 const WA = 'https://wa.me/972542233091';
 const IG = 'https://www.instagram.com/nbd_visions/';
@@ -158,11 +160,11 @@ ${await fig('lead', h.biz[0], M + '54vw')}
 <div class="hd"><h2>${esc(cat.business.title)}</h2><p>${esc(h.bizText)}</p><a class="more" href="/business/">לכל התמונות</a></div>
 ${await fig('s1', h.biz[1], '(max-width:760px) 62vw, 22vw')}
 </section>
-<section id="family" class="ch fam">
+${cat.family ? `<section id="family" class="ch fam">
 <div class="hd"><h2>${esc(cat.family.title)}</h2><p>${esc(cat.family.text)}</p><a class="more" href="/family/">לכל התמונות</a></div>
 ${await fig('lead', h.fam[0], M + '54vw')}
-</section>
-<section class="svc">
+</section>` : ''}
+<section class="svc${cat.family ? '' : ' nofam'}">
 <h2>מה מקבלים כשמזמינים אותי</h2>
 <div class="row"><h3>תמונות ערוכות ומוכנות</h3><p>כל התמונות הנבחרות עוברות עריכת צבע אחידה, עם צבעים טבעיים וחזקים, ומוגשות בגלריה דיגיטלית שנוח לשתף ולהוריד ממנה.</p></div>
 <div class="row"><h3>תיאום מלא מראש</h3><p>לפני האירוע סוגרים את לוח הזמנים, את הרגעים שחשוב לא לפספס ואת הצרכים של ההפקה או העסק, כדי שביום עצמו הכול יזרום.</p></div>

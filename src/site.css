@@ -179,3 +179,5 @@ body.lock{overflow:hidden}
 
 /* about sits right under the hero, on the same sand */
 .hero + .about{background:var(--sand);padding:7cqw var(--gut) 2cqw}
+/* no family section: the services block fades in from the business sage instead of the family peach */
+.svc.nofam{background:linear-gradient(180deg,var(--sage) 0,var(--paper) 22cqw)}
