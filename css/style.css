@@ -65,13 +65,3 @@ footer{border-top:1px solid #2c2a2e;padding:30px 64px;color:#776f64;font-size:12
 .cside .links{flex-direction:column;gap:14px}
 @media(max-width:900px){.cwrap{grid-template-columns:1fr;gap:44px}}
 @media(max-width:760px){.frow{grid-template-columns:1fr}.cform input,.cform textarea{font-size:16px}}
-
-/* צילומי משפחות */
-.famsec{padding-top:40px}
-.famc .lead img{height:auto;aspect-ratio:3/2;object-position:center 30%}
-.famc .pgrid img{filter:none}
-.famc .pgrid .t img{aspect-ratio:2/3;object-position:center 25%}
-.famc .pgrid .w img{aspect-ratio:3/2}
-.famc img{filter:brightness(.96) saturate(.98);transition:filter .5s}.famc figure:hover img{filter:none}
-.famc .pgrid .fin{grid-column:2/span 2}
-@media(max-width:760px){.famsec{padding:40px 20px 20px}.famc .pgrid .fin{grid-column:span 2}.famc .pgrid .w{grid-column:span 2}}
