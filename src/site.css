@@ -176,3 +176,6 @@ body.lock{overflow:hidden}
 .g-foot{padding-top:12cqw}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* about sits right under the hero, on the same sand */
+.hero + .about{background:var(--sand);padding:7cqw var(--gut) 2cqw}
