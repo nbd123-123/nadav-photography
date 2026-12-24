@@ -1,7 +1,8 @@
 {
  "siteUrl": "https://nbdvisions.com",
  "home": {
-  "hero": "img/playground/IMG_9632.jpg",
+  "hero": "img/december/DSC08469.jpg",
+  "heroAlt": "חלון של רכבת אדומה, ובו השתקפות של רגלי אדם שעומד על הרציף",
   "day": [
    "img/playground/IMG_9604.jpg",
    "img/playground/IMG_9214.jpg"
@@ -56,16 +57,16 @@
       {"file": "img/goaland/goaland-075.jpg", "alt": "רחבת הריקודים מול במה מעוטרת בפסל פנים ירוק ופרח כתום ענק"},
       {"file": "img/goaland/goaland-017.jpg", "alt": "צעירה מחייכת בסוודר פסים מניפה יד בין העצים באור בוקר"},
       {"file": "img/goaland/goaland-025.jpg", "alt": "רוקד מרים מניפה מעוטרת אל השמיים, ברקע נוף מדברי"},
-      {"file": "img/goaland/goaland-179.jpg", "alt": "קהל רוקד תחת סוככי בד צהובים, מבט רחב מאחור"},
       {"file": "img/goaland/goaland-033.jpg", "alt": "דמות בודדת הולכת במישור מדברי פתוח באור ראשון"},
-      {"file": "img/goaland/goaland-097.jpg", "alt": "גבר בצעיף אדום מניף מקלות ג׳אגלינג ירוקים אל המצלמה"},
-      {"file": "img/goaland/goaland-112.jpg", "alt": "אישה במשקפי שמש וחולצת משבצות רוקדת בזרועות פרושות על הדשא"},
-      {"file": "img/goaland/goaland-168.jpg", "alt": "צעירה בצעיף אדום רוקדת ביד מורמת מול מגדל רמקולים"},
       {"file": "img/goaland/goaland-154.jpg", "alt": "צעירה בחולצת פסים רוקדת בעיניים עצומות תחת העצים"},
-      {"file": "img/goaland/goaland-186.jpg", "alt": "אישה עם שיער ארוך רוקדת בזרוע מונפת מעלה"},
-      {"file": "img/goaland/goaland-246.jpg", "alt": "גבר עם שיער מתולתל מחייך בתוך הקהל תחת הסוככים"},
-      {"file": "img/goaland/goaland-038.jpg", "alt": "אישה מתולתלת במשקפי שמש רוקדת במרכז הרחבה"},
-      {"file": "img/goaland/goaland-129.jpg", "alt": "גבר במשקפי שמש מניף שני אגרופים באוויר ומחייך"}
+      {"file": "img/goaland/goaland-08155.jpg", "alt": "קהל רחב רוקד תחת סוככי בד צהובים, יד מונפת בקדמת התמונה"},
+      {"file": "img/goaland/goaland-07891.jpg", "alt": "תקריב מהצד של צלמת מביטה דרך העינית, קעקוע על כף ידה"},
+      {"file": "img/goaland/goaland-097.jpg", "alt": "גבר בצעיף אדום מניף מקלות ג׳אגלינג ירוקים אל המצלמה"},
+      {"file": "img/goaland/goaland-08205-2.jpg", "alt": "גבר מתולתל במשקפי שמש וחולצה לבנה עומד עם מצלמה ביד מול תפאורה צבעונית"},
+      {"file": "img/goaland/goaland-168.jpg", "alt": "צעירה בצעיף אדום רוקדת ביד מורמת מול מגדל רמקולים"},
+      {"file": "img/goaland/goaland-08115.jpg", "alt": "צלמת בשמלת פסים מכוונת מצלמה אל הצלם, ברקע פסל הפנים הירוק"},
+      {"file": "img/goaland/goaland-07918.jpg", "alt": "צעירה בסוודר שחור קורצת ועושה צורת לב בידיים, ברקע גבר בחולצה אדומה מרים יד"},
+      {"file": "img/goaland/goaland-179.jpg", "alt": "קהל רוקד תחת סוככי בד צהובים, מבט רחב מאחור"}
      ]
     },
     {

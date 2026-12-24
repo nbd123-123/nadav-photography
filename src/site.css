@@ -12,7 +12,7 @@ body{margin:0;background:#EADFCB}
 .links .wa{border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
 .menu{display:none}
 .hero{background:var(--sand)}
-.hero figure img{height:46cqw;object-fit:cover;object-position:50% 62%}
+.hero figure img{height:46cqw;object-fit:cover;object-position:75% 20%}
 .h-txt{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2cqw;align-items:end;padding:4.2cqw var(--gut) 0}
 .h-txt h1{grid-column:1/9;font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(44px,8.6cqw,124px);line-height:1}
 .h-txt h1 span{display:block;white-space:nowrap}
