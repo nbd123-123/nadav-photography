@@ -133,7 +133,7 @@ async function home() {
   const body = `${nav}
 <main>
 <section id="top" class="hero">
-<figure>${await img(h.hero, '100vw', { lazy: false, link: false })}</figure>
+<figure>${await img(h.hero, '100vw', { lazy: false, link: false, alt: h.heroAlt })}</figure>
 <div class="h-txt"><h1><span class="nm">נדב בן דוד</span><span>צלם אירועים,</span><span>תדמית ורחוב</span></h1>
 <div class="h-side"><p>רגעים אמיתיים, צבעים טבעיים ותיעוד שמרגיש חי.</p><div class="cta"><a href="#events">לעבודות</a><a href="${WA}">לדבר בוואטסאפ</a></div></div></div>
 </section>
