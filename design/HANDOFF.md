@@ -1,5 +1,7 @@
 # NBD Visions: מצב הפרויקט
 
+> 29.12.2026: the owner replaced the free-hand design with "citrus and sails". See CLAUDE.md. The palette, home layout and mockups below are history.
+
 עודכן ב-22.12.2026. המסמך מחליף את מסמך ההעברה מסשן העיצוב, ומיועד לכל סשן חדש שממשיך את העבודה.
 
 ## איפה הדברים עומדים

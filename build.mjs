@@ -11,6 +11,7 @@ site.categories = site.categories.filter(c => !c.hidden);
 const OUT = 'dist';
 const WA = 'https://wa.me/972542233091';
 const IG = 'https://www.instagram.com/nbd_visions/';
+const EVENING = '#478A8E', NIGHT = '#0B2F3F'; // the light-to-dark step, and the colour every page ends on (see site.css)
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const ensure = f => mkdirSync(dirname(f), { recursive: true });
 const fresh = (out, src) => existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs;
@@ -64,7 +65,13 @@ async function tint(src) {
   return '#' + rgb.map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 const isDark = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) < 128; };
-const fg = hex => isDark(hex) ? '#EFE7DC' : '#1B1714';
+/** Everything a section needs to sit between its neighbours: its colours, and how it melts into the next one. */
+function look(c, prev, next, accent = EVENING) {
+  const dark = isDark(c);
+  return { cls: dark ? ` dark${prev && !isDark(prev) ? ' dusk' : ''}` : '',
+    vars: `--c:${c};--next:${dark ? c : isDark(next) ? EVENING : next};--accent:${accent}` };
+}
+const sails = '<i class="sail"></i><i class="sail"></i><i class="sail"></i>';
 
 /** 1200x630 share image under 300 KB (a crop is fine here: it is not shown on the site). */
 async function og(src, name) {
@@ -79,9 +86,9 @@ async function og(src, name) {
 
 // ---------- shared markup ----------
 const navLinks = site.categories.map(c => `<a href="/${c.slug}/">${esc(c.nav || c.title)}</a>`).join('') + '<a href="/#about">עליי</a>';
-const nav = `<header class="nav"><a href="/" class="logo">נדב בן דוד<small>NBD Visions</small></a>
+const nav = brand => `<header class="nav"><a href="/" class="logo">${brand}</a>
 <nav class="links" aria-label="ראשי">${navLinks}</nav><a class="wa" href="${WA}">וואטסאפ</a><button type="button" class="menu" aria-expanded="false">תפריט</button></header>`;
-const contact = from => `<section id="contact" class="contact" style="--from:${from}">
+const contact = prev => `<section id="contact" class="contact${look(NIGHT, prev).cls}">
 <h2><span>בואו נדבר על</span><span>האירוע הבא שלכם</span></h2>
 <div class="clinks"><a href="${WA}">וואטסאפ</a><a href="tel:+972542233091" dir="ltr">054-2233091</a><a href="${IG}">אינסטגרם <span dir="ltr">@nbd_visions</span></a><a href="mailto:nadavbd1@gmail.com" dir="ltr">nadavbd1@gmail.com</a></div>
 <p class="foot">© ${new Date().getFullYear()} נדב בן דוד · ירושלים</p>
@@ -113,66 +120,49 @@ function page({ path, title, desc, ogImg, top, body }) {
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&amp;family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body style="--top:${top}">
-<div class="r" style="--top:${top};--topfg:${fg(top)}">
-<div class="p">
+<body class="${isDark(top) ? 'dark' : ''}" style="--top:${top}">
 ${body}
-</div>
-</div>
 <script src="/site.js" defer></script>
 </body>
 </html>
 `);
 }
 
-// ---------- home (the approved mockup, section by section) ----------
+// ---------- home: a walk through the series, day to night ----------
 async function home() {
-  const h = site.home, cat = Object.fromEntries(site.categories.map(c => [c.slug, c]));
-  const fig = async (cls, src, sizes) => `<figure class="${cls}">${await img(src, sizes)}</figure>`;
-  const M = '(max-width:760px) 100vw, ';
-  const body = `${nav}
+  const all = new Map(site.categories.flatMap(c => c.series.map(s => [s.id, { ...s, title: s.title || c.title, meta: s.meta || c.text, slug: c.slug }])));
+  const list = site.home.series.map(h => ({ ...all.get(h.id), placed: h.photos }));
+  let html = '';
+  for (const [i, s] of list.entries()) {
+    const { cls, vars } = look(s.tint, list[i - 1]?.tint, list[i + 1]?.tint || NIGHT, s.accent);
+    const photos = await Promise.all(s.placed.map(async ([file, at, span, drop]) => {
+      const { w, h } = await dims(file), a = w / h;
+      return `<figure class="photo ${a > 1 ? 'wide' : 'tall'}" style="--at:${at};--span:${span};--drop:${drop}vh">${await img(file, `(max-width:760px) ${a > 1 ? 92 : 69}vw, ${Math.round(span * 7.7)}vw`)}</figure>`;
+    }));
+    html += `<section id="${s.id}" class="series${cls}" style="${vars}">${sails}
+<header class="title"><h2>${esc(s.title)}</h2><p>${esc(s.meta)}</p>${s.id === 'street' ? `<a class="more" href="/${s.slug}/">לכל התמונות</a>` : ''}</header>
+<div class="photos">\n${photos.join('\n')}\n</div>
+</section>\n`;
+  }
+  const top = list[0].tint;
+  const body = `${nav('NBD Visions')}
 <main>
 <section id="top" class="hero">
-<figure>${await img(h.hero, '100vw', { lazy: false, link: false, alt: h.heroAlt })}</figure>
-<div class="h-txt"><h1><span class="nm">נדב בן דוד</span><span>צלם אירועים,</span><span>תדמית ורחוב</span></h1>
-<div class="h-side"><p>רגעים אמיתיים, צבעים טבעיים ותיעוד שמרגיש חי.</p><div class="cta"><a href="#events">לעבודות</a><a href="${WA}">לדבר בוואטסאפ</a></div></div></div>
+<h1>נדב בן דוד</h1>
+<p>צלם אירועים, תדמית ורחוב</p>
+<figure class="photo">${await img(site.home.hero, '100vw', { lazy: false })}</figure>
 </section>
 <section id="about" class="about"><p>אני נדב בן דוד, צלם מירושלים שעובד בכל הארץ. הגישה שלי מגיעה מצילום רחוב: להתמזג באווירה, לתפוס את הרגעים האמיתיים בלי להפריע לאנשים, ולהביא את אותה עין חדה גם למסיבות טבע, לאירועי חברה ולצילומי תדמית לעסקים.</p></section>
-<section id="events" class="ch day">
-<div class="hd"><h2>${esc(cat.events.title)}</h2><p>${esc(h.eventsText)}</p><a class="more" href="/events/">לכל התמונות</a></div>
-${await fig('lead', h.day[0], M + '38vw')}
-${await fig('s1', h.day[1], '(max-width:760px) 62vw, 38vw')}
-</section>
-<section class="ch night">
-${await fig('lead', h.night[0], M + '60vw')}
-<div class="hd"><h2>וכשיורד הלילה</h2><p>קלופ x עידו רחמים, הופעה חיה.</p></div>
-${await fig('s1', h.night[1], '(max-width:760px) 62vw, 22vw')}
-</section>
-<section id="street" class="ch street">
-<div class="hd"><h2>${esc(cat.street.title)}</h2><p>${esc(cat.street.text)}</p><a class="more" href="/street/">לכל התמונות</a></div>
-${await fig('lead', h.street[0], M + '46vw')}
-${await fig('s1', h.street[1], '(max-width:760px) 62vw, 22vw')}
-${await fig('s2', h.street[2], '(max-width:760px) 53vw, 22vw')}
-</section>
-<section id="biz" class="ch biz">
-${await fig('lead', h.biz[0], M + '54vw')}
-<div class="hd"><h2>${esc(cat.business.title)}</h2><p>${esc(h.bizText)}</p><a class="more" href="/business/">לכל התמונות</a></div>
-${await fig('s1', h.biz[1], '(max-width:760px) 62vw, 22vw')}
-</section>
-${cat.family ? `<section id="family" class="ch fam">
-<div class="hd"><h2>${esc(cat.family.title)}</h2><p>${esc(cat.family.text)}</p><a class="more" href="/family/">לכל התמונות</a></div>
-${await fig('lead', h.fam[0], M + '54vw')}
-</section>` : ''}
-<section class="svc${cat.family ? '' : ' nofam'}">
+${html}<section class="svc dark">
 <h2>מה מקבלים כשמזמינים אותי</h2>
 <div class="row"><h3>תמונות ערוכות ומוכנות</h3><p>כל התמונות הנבחרות עוברות עריכת צבע אחידה, עם צבעים טבעיים וחזקים, ומוגשות בגלריה דיגיטלית שנוח לשתף ולהוריד ממנה.</p></div>
 <div class="row"><h3>תיאום מלא מראש</h3><p>לפני האירוע סוגרים את לוח הזמנים, את הרגעים שחשוב לא לפספס ואת הצרכים של ההפקה או העסק, כדי שביום עצמו הכול יזרום.</p></div>
 <div class="row"><h3>קישור פרטי לגלריה</h3><p>הגלריה המלאה של האירוע נשלחת בקישור פרטי משלה, שלא מופיע בחיפוש בגוגל, ואפשר להוריד ממנה תמונה בודדת או את כל התמונות יחד.</p></div>
 </section>
 </main>
-${contact('var(--paper)')}`;
+${contact(NIGHT)}`;
   page({ path: '/', title: 'נדב בן דוד · צלם אירועים, תדמית ורחוב', desc: 'רגעים אמיתיים, צבעים טבעיים ותיעוד שמרגיש חי. צלם מירושלים שעובד בכל הארץ.',
-    ogImg: await og(h.hero, 'home'), top: '#EADFCB', body });
+    ogImg: await og(site.home.hero, 'home'), top, body });
 }
 
 // ---------- category pages ----------
@@ -192,29 +182,29 @@ async function category(c) {
   const series = c.series.filter(s => s.photos.length);
   for (const s of series) s.c = s.tint || await tint(s.photos[0].file);
   const top = series[0].c;
-  let prev = top, html = '';
-  for (const s of series) {
+  let html = '';
+  for (const [i, s] of series.entries()) {
+    const { cls, vars } = look(s.c, series[i - 1]?.c, series[i + 1]?.c || NIGHT, s.accent);
     const ps = await Promise.all(s.photos.map(async p => ({ ...p, ...(await pic(p.file)) })));
     let rowsHtml = '';
     for (const row of rows(ps)) {
       const sum = row.reduce((t, p) => t + p.a, 0);
       const figs = await Promise.all(row.map(async p =>
-        `<figure style="--a:${p.a.toFixed(3)}">${await img(p.file, `(max-width:760px) ${row.length > 1 ? 50 : 100}vw, ${Math.round(p.a / Math.max(sum, 2) * 92)}vw`)}</figure>`));
+        `<figure class="photo" style="--a:${p.a.toFixed(3)}">${await img(p.file, `(max-width:760px) ${row.length > 1 ? 50 : 100}vw, ${Math.round(p.a / Math.max(sum, 2) * 92)}vw`)}</figure>`));
       // a short last row must not blow one photo up to full width
       rowsHtml += `<div class="jr${row.length > 2 ? ' w3' : ''}"${sum < 1.3 ? ` style="max-width:${Math.round(sum / 2 * 100)}%"` : ''}>${figs.join('')}</div>\n`;
     }
-    html += `<section id="${s.id}" class="ser" style="--prev:${prev};--c:${s.c};--fg:${fg(s.c)}${s === series[0] ? ';padding-top:3cqw' : ''}">
-${s.title ? `<h2>${esc(s.title)}</h2>${s.meta ? `<p class="meta">${esc(s.meta)}</p>` : ''}` : ''}
+    html += `<section id="${s.id}" class="series${cls}" style="${vars}">${sails}
+${s.title ? `<header class="title"><h2>${esc(s.title)}</h2>${s.meta ? `<p>${esc(s.meta)}</p>` : ''}</header>` : ''}
 ${rowsHtml}</section>\n`;
-    prev = s.c;
   }
   const titled = series.filter(s => s.title);
-  const body = `${nav}
+  const body = `${nav('נדב בן דוד<small>NBD Visions</small>')}
 <main>
 <section class="c-head"><a class="back" href="/">כל העבודות</a><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p>
 ${titled.length > 1 ? `<div class="jump">${titled.map(s => `<a href="#${s.id}">${esc(s.title)}</a>`).join('')}</div>` : ''}</section>
 ${html}</main>
-${contact(prev)}`;
+${contact(series.at(-1).c)}`;
   page({ path: `/${c.slug}/`, title: `${c.title} · נדב בן דוד`, desc: c.text, ogImg: await og(series[0].photos[0].file, c.slug), top, body });
 }
 
